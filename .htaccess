@@ -1,0 +1,8 @@
+RewriteEngine on
+
+RewriteCond %{HTTP_HOST} ^{DOMAIN}\.com [NC]
+RewriteRule ^(.*)$ https://www.{DOMAIN}.com/$1 [R=301]
+
+RewriteCond %{HTTP_HOST} ^(www\.)?{SUBDOMAIN}\.kylehorkley\.com [NC,OR]
+RewriteCond %{REQUEST_URI} ^/{DIRECTORY}
+RewriteRule ^ - [R=404,L]

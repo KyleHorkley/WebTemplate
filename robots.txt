@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /{BLOCKED DIRECTORY}
+Sitemap: https://www.{DOMAIN}.com/sitemap.xml
