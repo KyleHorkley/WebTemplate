@@ -2,14 +2,12 @@
 	/* Typography */
 	
 	/* Colors */
-	--white: 255, 255, 255;
-	--black: 0, 0, 0;
+	--white: 255 255 255;
+	--black: 0 0 0;
 }
 
 * {
 	-moz-appearance: none;
-	-ms-appearance: none;
-	-o-appearance: none;
 	-webkit-appearance: none;
 	appearance: none;
 	outline: 0;
@@ -17,14 +15,8 @@
 
 html,
 body {
-	-moz-tap-highlight-color: transparent;
-	-ms-tap-highlight-color: transparent;
-	-o-tap-highlight-color: transparent;
 	-webkit-tap-highlight-color: transparent;
 	tap-highlight-color: transparent;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	-o-user-select: none;
 	-webkit-user-select: none;
 	user-select: none;
 }
