@@ -11,18 +11,14 @@
 		<meta name="og:image" content="https://www.{DOMAIN}.com/images/cover.png"/>
 		<link rel="icon" href="/images/logo.png"/>
 		<link rel="apple-touch-icon" href="/images/logo.png"/>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family={FONT}:{WEIGHTS}"/>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONT}:{(ital,)}wght@{(ITALIC,)WEIGHT-1;(ITALIC,)WEIGHT-2}"/>
 		<link rel="stylesheet" href="/style.css"/>
-		<!--*--><script src="/{OBJECTS}.js"></script>
-		<script src="/script.js"></script>
-		<!--*--><script src="https://ajax.googleapis.com/ajax/libs/jquery/{LATEST VERSION}/jquery.min.js"></script>
-		<script src="/lazysizes.min.js"></script>
-		<script>
-			/* eslint no-undef: "off" */
-
-			window.onload = () => {
-				addInteraction("a");
-			};
+		<!--*--><script type="module" src="/scripts/{DATA}.js"></script>
+		<!--*--><script type="module" src="/scripts/lazysizes.min.js"></script>
+		<script type="module" src="/scripts/main.js"></script>
+		<!--*--><script src="https://ajax.googleapis.com/ajax/libs/jquery/{LATEST-VERSION}/jquery.min.js"></script>
+		<script type="module">
+			window.onload = Namespace.initializePage;
 		</script>
 	</head>
 	<body>

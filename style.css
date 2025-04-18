@@ -11,7 +11,11 @@
 	-moz-appearance: none;
 	-webkit-appearance: none;
 	appearance: none;
-	outline: 0;
+	border: 0;
+	box-sizing: content-box;
+	font-size: 0;
+	margin: 0;
+	padding: 0;
 }
 
 html,
@@ -31,15 +35,28 @@ body {
 
 @keyframes fade-in {
 	from {
-		opacity: 0;
+		opacity: 0%;
 	}
 
 	to {
-		opacity: 1;
+		opacity: 100%;
 	}
 }
 
+a,
+span {
+	font-size: inherit;
+}
+
 a {
+	color: inherit;
 	cursor: pointer;
 	text-decoration: none;
+}
+
+button,
+input[type="submit"],
+select {
+	background-color: transparent;
+	cursor: pointer;
 }
