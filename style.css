@@ -55,7 +55,6 @@ a {
 }
 
 button,
-input[type="submit"],
 select {
 	background-color: transparent;
 	cursor: pointer;
