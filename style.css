@@ -44,7 +44,8 @@ body {
 }
 
 a,
-span {
+span,
+option {
 	font-size: inherit;
 }
 
