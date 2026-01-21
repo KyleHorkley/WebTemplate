@@ -6,7 +6,7 @@ window.Namespace ||= {};
 const Namespace = window.Namespace;
 
 /* Core */
-function addInteraction(elements, focusElements = "") {
+function addInteraction(elements, focusElements) {
 	if (window.matchMedia("(hover: none)").matches) {
 		for (const element of document.querySelectorAll(elements)) {
 			element.addEventListener("touchstart", () => element.classList.add("interaction"));
@@ -33,7 +33,7 @@ function addInteraction(elements, focusElements = "") {
 }
 
 /* Core */
-function addAction(element, action, esc = false) {
+function addAction(element, action, esc) {
 	element.addEventListener("click", (event) => {
 		event.preventDefault();
 		action(false, event);
