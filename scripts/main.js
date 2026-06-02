@@ -6,9 +6,11 @@ window.Namespace ||= {};
 const Namespace = window.Namespace;
 
 /* Core */
-function addInteraction(elements, focusElements) {
+function addInteraction(selectors, focusElements) {
+	const elements = document.querySelectorAll(selectors);
+
 	if (window.matchMedia("(hover: none)").matches) {
-		for (const element of document.querySelectorAll(elements)) {
+		for (const element of elements) {
 			element.addEventListener("touchstart", () => element.classList.add("interaction"));
 			element.addEventListener("touchend", () => element.classList.remove("interaction"));
 			element.addEventListener("touchmove", () => element.classList.remove("interaction"));
@@ -17,7 +19,7 @@ function addInteraction(elements, focusElements) {
 	}
 
 	else {
-		for (const element of document.querySelectorAll(elements)) {
+		for (const element of elements) {
 			element.addEventListener("mouseenter", () => element.classList.add("interaction"));
 			element.addEventListener("mouseleave", () => element.classList.remove("interaction"));
 			element.addEventListener("dragstart", () => element.classList.remove("interaction"));
