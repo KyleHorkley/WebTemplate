@@ -27,7 +27,7 @@ function addInteraction(selectors, focusElements) {
 
 		if (focusElements) {
 			for (const element of document.querySelectorAll(focusElements)) {
-				element.addEventListener("focus", () => element.matches(":hover") || element.classList.add("interaction"));
+				element.addEventListener("focus", () => element.classList.add("interaction"));
 				element.addEventListener("blur", () => element.classList.remove("interaction"));
 			}
 		}
