@@ -1,27 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-US">
 	<head>
 		<meta charset="utf-8"/>
-		<title>{FULL TITLE}</title>
-		<meta name="description" content="{DESCRIPTION}"/>
 		<meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0"/>
+		<title>{FULL_TITLE}</title>
+		<meta name="description" content="{DESCRIPTION}"/>
 		<meta name="apple-mobile-web-app-capable" content="yes"/>
 		<meta name="mobile-web-app-capable" content="yes"/>
-		<meta property="og:site_name" content="{SHORT TITLE}"/>
-		<meta property="og:image" content="https://www.{DOMAIN}.com/images/cover.png"/>
+		<meta property="og:title" content="{PAGE_TITLE}"/>
+		<meta property="og:site_name" content="{SITE_NAME}"/>
+		<meta property="og:url" content="https://www.{DOMAIN}.{TLD}{(/PATH/)}"/>
+		<meta property="og:image" content="https://www.{DOMAIN}.{TLD}/images/cover.png"/>
+		<meta property="og:type" content="website"/>
 		<link rel="icon" href="/images/logo.png"/>
 		<link rel="apple-touch-icon" href="/images/logo.png"/>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONT}:{(ital,)}wght@{(ITALIC,)WEIGHT-1;(ITALIC,)WEIGHT-2}"/>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONT}:{(ital,)}wght@{(ITALIC,)WEIGHT_1;(ITALIC,)WEIGHT_2}"/>
 		<link rel="stylesheet" href="/style.css"/>
 		<!--*--><script type="module" src="/scripts/{DATA}.js"></script>
 		<!--*--><script type="module" src="/scripts/lazysizes.min.js"></script>
 		<script type="module" src="/scripts/main.js"></script>
-		<!--*--><script src="https://ajax.googleapis.com/ajax/libs/jquery/{LATEST-VERSION}/jquery.min.js"></script>
+		<!--*--><script src="https://ajax.googleapis.com/ajax/libs/jquery/{LATEST_VERSION}/jquery.min.js"></script>
 		<script type="module">
 			window.onload = Namespace.initializeHome;
 		</script>
 	</head>
-	<body>
-		
-	</body>
+	<body></body>
 </html>

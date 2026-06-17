@@ -3,32 +3,32 @@
 /* Namespace */
 window.Namespace ||= {};
 
-const Namespace = window.Namespace;
+const { Namespace } = window;
 
 /* Core */
-function addInteraction(selectors, focusElements) {
+function addInteraction(selectors, focusableSelectors) {
 	const elements = document.querySelectorAll(selectors);
 
 	if (window.matchMedia("(hover: none)").matches) {
 		for (const element of elements) {
-			element.addEventListener("touchstart", () => element.classList.add("interaction"));
-			element.addEventListener("touchend", () => element.classList.remove("interaction"));
-			element.addEventListener("touchmove", () => element.classList.remove("interaction"));
-			element.addEventListener("touchcancel", () => element.classList.remove("interaction"));
+			element.addEventListener("touchstart", () => element.classList.add("interaction"), { passive: true });
+			element.addEventListener("touchend", () => element.classList.remove("interaction"), { passive: true });
+			element.addEventListener("touchmove", () => element.classList.remove("interaction"), { passive: true });
+			element.addEventListener("touchcancel", () => element.classList.remove("interaction"), { passive: true });
 		}
 	}
 
 	else {
 		for (const element of elements) {
-			element.addEventListener("mouseenter", () => element.classList.add("interaction"));
-			element.addEventListener("mouseleave", () => element.classList.remove("interaction"));
-			element.addEventListener("dragstart", () => element.classList.remove("interaction"));
+			element.addEventListener("mouseenter", () => element.classList.add("interaction"), { passive: true });
+			element.addEventListener("mouseleave", () => element.classList.remove("interaction"), { passive: true });
+			element.addEventListener("dragstart", () => element.classList.remove("interaction"), { passive: true });
 		}
 
-		if (focusElements) {
-			for (const element of document.querySelectorAll(focusElements)) {
-				element.addEventListener("focus", () => element.classList.add("interaction"));
-				element.addEventListener("blur", () => element.classList.remove("interaction"));
+		if (focusableSelectors) {
+			for (const element of document.querySelectorAll(focusableSelectors)) {
+				element.addEventListener("focus", () => element.classList.add("interaction"), { passive: true });
+				element.addEventListener("blur", () => element.classList.remove("interaction"), { passive: true });
 			}
 		}
 	}
