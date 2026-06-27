@@ -45,8 +45,10 @@ body {
 
 a,
 span,
-option {
-	font-size: inherit;
+option,
+address,
+time {
+	font: inherit;
 }
 
 a {
