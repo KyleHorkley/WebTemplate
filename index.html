@@ -10,20 +10,17 @@
 		<meta property="og:title" content="{PAGE_TITLE}"/>
 		<meta property="og:site_name" content="{SITE_NAME}"/>
 		<meta property="og:url" content="https://www.{DOMAIN}.{TLD(/PATH/)}"/>
-		<meta property="og:image" content="https://www.{DOMAIN}.{TLD}/images/cover.png"/>
+		<meta property="og:image" content="https://www.{DOMAIN}.{TLD}/images/cover.{EXT}"/>
 		<meta property="og:type" content="website"/>
 		<link rel="icon" href="/images/logo.png"/>
 		<link rel="apple-touch-icon" href="/images/logo.png"/>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONT}:{(ital,)}wght@{(ITALIC,)WEIGHT_1;(ITALIC,)WEIGHT_2}"/>
 		<link rel="stylesheet" href="/style.css"/>
 		<!--*--><script type="module" src="/scripts/{DATA}.js"></script>
-		<!--*--><script type="module" src="/scripts/lazysizes.min.js"></script>
+		<!--*--><script src="/scripts/lazysizes.min.js" defer></script>
+		<!--*--><script src="https://ajax.googleapis.com/ajax/libs/jquery/{LATEST_VERSION}/jquery.min.js" defer></script>
+		<!--*--><script src="https://www.google.com/recaptcha/api.js" async></script>
 		<script type="module" src="/scripts/main.js"></script>
-		<!--*--><script src="https://ajax.googleapis.com/ajax/libs/jquery/{LATEST_VERSION}/jquery.min.js"></script>
-		<!--*--><script src="https://www.google.com/recaptcha/api.js" async defer></script>
-		<script type="module">
-			window.onload = Namespace.initializeHome;
-		</script>
 	</head>
-	<body></body>
+	<body data-initialization="{INITIALIZATION}"></body>
 </html>

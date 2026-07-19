@@ -14,8 +14,6 @@
 }
 
 * {
-	-moz-appearance: none;
-	-webkit-appearance: none;
 	appearance: none;
 	border: 0;
 	box-sizing: content-box;
@@ -24,19 +22,13 @@
 	padding: 0;
 }
 
-html,
-body {
-	-webkit-tap-highlight-color: transparent;
-	tap-highlight-color: transparent;
-	-webkit-user-select: none;
-	user-select: none;
-}
-
 body {
 	background-color: rgb(var(--white));
-	margin: 0 auto;
-	max-width: 100%;
+	font-synthesis: none;
 	overflow-x: hidden;
+	-webkit-tap-highlight-color: transparent;
+	-webkit-user-select: none;
+	user-select: none;
 	animation: fade-in 0.5s ease;
 }
 

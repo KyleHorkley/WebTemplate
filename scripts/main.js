@@ -1,67 +1,70 @@
-"use strict";
+import Namespace from "./data.js";
 
-/* Namespace */
-window.Namespace ||= {};
+/* Main */
+(function main() {
+	/* Core */
+	function addInteraction(selectors, focusableSelectors) {
+		const elements = document.querySelectorAll(selectors);
 
-const { Namespace } = window;
-
-/* Core */
-function addInteraction(selectors, focusableSelectors) {
-	const elements = document.querySelectorAll(selectors);
-
-	if (window.matchMedia("(hover: none)").matches) {
-		for (const element of elements) {
-			element.addEventListener("touchstart", () => element.classList.add("interaction"), { passive: true });
-			element.addEventListener("touchend", () => element.classList.remove("interaction"), { passive: true });
-			element.addEventListener("touchmove", () => element.classList.remove("interaction"), { passive: true });
-			element.addEventListener("touchcancel", () => element.classList.remove("interaction"), { passive: true });
-		}
-	}
-
-	else {
-		for (const element of elements) {
-			element.addEventListener("mouseenter", () => element.classList.add("interaction"), { passive: true });
-			element.addEventListener("mouseleave", () => element.classList.remove("interaction"), { passive: true });
-			element.addEventListener("dragstart", () => element.classList.remove("interaction"), { passive: true });
+		if (window.matchMedia("(hover: none)").matches) {
+			for (const element of elements) {
+				element.addEventListener("touchstart", () => element.classList.add("interaction"), { passive: true });
+				element.addEventListener("touchend", () => element.classList.remove("interaction"), { passive: true });
+				element.addEventListener("touchmove", () => element.classList.remove("interaction"), { passive: true });
+				element.addEventListener("touchcancel", () => element.classList.remove("interaction"), { passive: true });
+			}
 		}
 
-		if (focusableSelectors) {
-			for (const element of document.querySelectorAll(focusableSelectors)) {
-				element.addEventListener("focus", () => element.classList.add("interaction"), { passive: true });
-				element.addEventListener("blur", () => element.classList.remove("interaction"), { passive: true });
+		else {
+			for (const element of elements) {
+				element.addEventListener("mouseenter", () => element.classList.add("interaction"), { passive: true });
+				element.addEventListener("mouseleave", () => element.classList.remove("interaction"), { passive: true });
+				element.addEventListener("dragstart", () => element.classList.remove("interaction"), { passive: true });
+			}
+
+			if (focusableSelectors) {
+				for (const element of document.querySelectorAll(focusableSelectors)) {
+					element.addEventListener("focus", () => element.classList.add("interaction"), { passive: true });
+					element.addEventListener("blur", () => element.classList.remove("interaction"), { passive: true });
+				}
 			}
 		}
 	}
-}
 
-/* Core */
-function addAction(element, action, esc) {
-	element.addEventListener("click", (event) => {
-		event.preventDefault();
-		action(false, event);
-	});
-
-	element.addEventListener("keydown", (event) => {
-		if (event.key === "Enter" || event.key === " ") {
+	/* Core */
+	function addAction(element, action, esc) {
+		element.addEventListener("click", (event) => {
 			event.preventDefault();
-			action(true, event);
+			action(false, event);
+		});
+
+		element.addEventListener("keydown", (event) => {
+			if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault();
+				action(true, event);
+			}
+		});
+
+		esc && document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape") {
+				event.preventDefault();
+				action(true, event);
+			}
+		});
+	}
+
+	/* Initialize - All */
+	function initializePage() {
+		addInteraction("a, button");
+	}
+
+	/* Initializations */
+	const initializations = {
+		/* Initialize - Home */
+		home() {
+			initializePage();
 		}
-	});
+	};
 
-	esc && document.addEventListener("keydown", (event) => {
-		if (event.key === "Escape") {
-			event.preventDefault();
-			action(true, event);
-		}
-	});
-}
-
-/* Initialize - All */
-Namespace.initializePage = () => {
-	addInteraction("a, button");
-};
-
-/* Initialize - Home */
-Namespace.initializeHome = () => {
-	Namespace.initializePage();
-};
+	initializations[document.body.dataset.initialization]();
+})();
