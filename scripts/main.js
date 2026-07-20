@@ -66,5 +66,5 @@ import Namespace from "./data.js";
 		}
 	};
 
-	initializations[document.body.dataset.initialization]();
+	window.addEventListener("load", initializations[document.body.dataset.initialization], { once: true });
 })();
