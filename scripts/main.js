@@ -4,7 +4,7 @@ import Namespace from "./data.js";
 (function main() {
 	/* Core */
 	function addInteraction(selectors, focusableSelectors) {
-		const elements = document.querySelectorAll(selectors);
+		const elements = document.body.querySelectorAll(selectors);
 
 		if (window.matchMedia("(hover: none)").matches) {
 			for (const element of elements) {
@@ -23,7 +23,7 @@ import Namespace from "./data.js";
 			}
 
 			if (focusableSelectors) {
-				for (const element of document.querySelectorAll(focusableSelectors)) {
+				for (const element of document.body.querySelectorAll(focusableSelectors)) {
 					element.addEventListener("focus", () => element.classList.add("interaction"), { passive: true });
 					element.addEventListener("blur", () => element.classList.remove("interaction"), { passive: true });
 				}
@@ -53,14 +53,14 @@ import Namespace from "./data.js";
 		});
 	}
 
-	/* Initialize - All */
+	/* Initializations - All */
 	function initializePage() {
 		addInteraction("a, button");
 	}
 
 	/* Initializations */
 	const initializations = {
-		/* Initialize - Home */
+		/* Initializations - Home */
 		home() {
 			initializePage();
 		}
