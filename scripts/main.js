@@ -3,8 +3,8 @@ import Namespace from "./data.js";
 /* Main */
 (function main() {
 	/* Core */
-	function addInteraction(selectors, focusableSelectors) {
-		const elements = document.body.querySelectorAll(selectors);
+	function addInteraction(container, selectors, focusableSelectors) {
+		const elements = container.querySelectorAll(selectors);
 
 		if (window.matchMedia("(hover: none)").matches) {
 			for (const element of elements) {
@@ -23,7 +23,7 @@ import Namespace from "./data.js";
 			}
 
 			if (focusableSelectors) {
-				for (const element of document.body.querySelectorAll(focusableSelectors)) {
+				for (const element of container.querySelectorAll(focusableSelectors)) {
 					element.addEventListener("focus", () => element.classList.add("interaction"), { passive: true });
 					element.addEventListener("blur", () => element.classList.remove("interaction"), { passive: true });
 				}
