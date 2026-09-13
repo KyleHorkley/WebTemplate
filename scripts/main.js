@@ -55,13 +55,13 @@ import Namespace from "./data.js";
 
 	/* Initializations - All */
 	function initializePage() {
-		addInteraction("a, button");
+		addInteraction(document.body, "a, button");
 	}
 
 	/* Initializations */
 	const initializations = {
-		/* Initializations - Home */
-		home() {
+		/* Initializations - {PAGE_TITLE} */
+		pageTitle() {
 			initializePage();
 		}
 	};
